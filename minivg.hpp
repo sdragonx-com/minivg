@@ -191,7 +191,7 @@ typedef void(*VG_MOUSE_EVENT)(int x, int y, int button);
 typedef void(*VG_SCROLL_EVENT)(int x, int y, int z);
 
 // 计时器事件
-typedef void(*VG_TIMER_EVENT)(float delay);
+typedef void(*VG_TIMER_EVENT)(double delay);
 
 // 窗口绘制事件
 typedef void(*VG_PAINT_EVENT)();

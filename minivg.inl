@@ -762,7 +762,7 @@ public:
 
     // 计时器事件
     VG_TIMER_EVENT OnTimer;
-    float tick;
+    double tick;
 
     // 窗口绘制事件
     VG_PAINT_EVENT OnPaint;
@@ -951,9 +951,9 @@ public:
             this->OnWindowPaint();
             break;
         case WM_TIMER: {
-            float t = tick_time();
+            double t = tick_time();
             if (OnTimer)
-                OnTimer(tick - t);
+                OnTimer(t - tick);
             tick = t;
             break;
         }
@@ -1439,8 +1439,14 @@ MINIVG_INLINE int view_height()
 // 设置剪裁矩形
 MINIVG_INLINE void cliprect(int x, int y, int width, int height)
 {
-    if (detail::instance().g)
-        detail::instance().g->SetClip(Gdiplus::Rect(x, y, width, height));
+    if (detail::instance().g) {
+        if (width == -1 && height == -1) {
+            detail::instance().g->ResetClip();
+        }
+        else {
+            detail::instance().g->SetClip(Gdiplus::Rect(x, y, width, height));
+        }
+    }
 }
 
 // 压入剪裁矩形
